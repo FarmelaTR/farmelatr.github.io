@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hey Farmela Katalog</title>
+<meta name="description" content="Vitamin ve Kişisel Bakım İçin Ön Sipariş. Ürünlerinizi seçin, listenizi WhatsApp'tan gönderin.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Hey Farmela">
+<meta property="og:title" content="Hey Farmela Katalog">
+<meta property="og:description" content="Vitamin ve Kişisel Bakım İçin Ön Sipariş. Ürünlerinizi seçin, listenizi WhatsApp'tan gönderin.">
+<meta property="og:url" content="https://farmelatr.github.io/">
+<meta property="og:image" content="https://farmelatr.github.io/img/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -387,6 +399,7 @@ const DATA = [
   ["Collagen Forte Premium 1500 mg (90 tablet)","t",null,0,"collagen-forte-premium-tip-1-2-3-5-10"],
   ["Medohbiotin (60 tablet)","t",540,0,"medohbiotin-60-tablet"],
   ["Supradyn Focus (30 film kaplı tablet)","t",690,0,"supradyn-energy-focus-30-tablet"],
+  ["Möller's Omega-3 Kapsül","t",980,0,"mollers-omega-3-30-kapsul",[["30 kapsül",980,"mollers-omega-3-30-kapsul"],["60 kapsül",1480,"mollers-omega-3-60-kapsul"]]],
   ["EasyFishoil Omega-3 (30 çiğnenebilir jel tablet)","t",985,0,"easyfishoil-30-jel-tablet"],
   ["Sambucol Plus (15 efervesan tablet)","t",790,0,"sambucol-plus-15-efervesan"],
   ["Magnimore Plus","t",590,0,"magnimore-plus-30",[["30 tablet",590,"magnimore-plus-30"],["60 tablet",940,"magnimore-plus-60"],["90 tablet",1385,"magnimore-plus-90"],["120 tablet",1770,"magnimore-plus-120"]]],
@@ -451,6 +464,7 @@ const DATA = [
 
   // Kişisel Bakım
   ["Corega Süper Naneli Protez Yapıştırıcı Krem (40 g)","k",195,1,"corega-naneli-yapistirici-krem-40-g"],
+  ["Corega Tat İçermez Protez Yapıştırıcı Krem (40 g)","k",215,0,"corega-tat-icermez-krem-40-g"],
   ["Corega 3 Dakikada Temizleyici (30 tablet)","k",null,0,"corega-temizleyici-30-tablet"],
   ["Sebamed İntim Jel (200 ml)","k",1115,1,"sebamed-intim-200-ml"],
   ["Phytorelief CC Pastil (12 adet)","k",415,1,"phytorelief-cc-pastil-12"],
@@ -575,6 +589,8 @@ const DESC = {
 "Curaprox Kids Ultra Soft Diş Fırçası, 4-12 yaş (1 adet)": "4-12 yaş çocuklar için ultra yumuşak kıllı diş fırçası.",
 "Oral-B Junior Diş Fırçası, 6-12 yaş, ekstra yumuşak (1 adet)": "6-12 yaş çocuklar için ekstra yumuşak diş fırçası.",
 "Corega Süper Naneli Protez Yapıştırıcı Krem (40 g)": "Takma dişleri gün boyu yerinde tutmaya yardımcı, naneli protez yapıştırıcı krem.",
+"Möller's Omega-3 Kapsül": "Balık yağı içeren Omega-3 yumuşak kapsül. 11 yaş ve üzeri içindir. Kullanmadan önce kutudaki içindekiler listesini kontrol edin.",
+"Corega Tat İçermez Protez Yapıştırıcı Krem (40 g)": "Takma dişleri yerinde tutmaya yardımcı, tat içermeyen protez yapıştırıcı krem.",
 "Corega 3 Dakikada Temizleyici (30 tablet)": "Takma dişleri 3 dakikada temizleyen efervesan tablet. Günde bir kullanımla 30 günlük ambalaj.",
 "Sebamed İntim Jel (200 ml)": "Genital bölgenin günlük temizliği için uygun pH'lı jel.",
 "Phytorelief CC Pastil (12 adet)": "Boğaz ve ses için bitkisel içerikli pastil.",
@@ -655,7 +671,8 @@ const KW = [
  [/bepanthol baby|sudocrem|talk pudra/,"pişik bebek krem"],
  [/gifrer/,"serum fizyolojik burun göz bebek"],
  [/nutrigen|multi jelly|ocean multi/,"çocuk multivitamin vitamin iştah"],
- [/moller/,"çocuk balık yağı omega3"],
+ [/moller.*surup/,"çocuk balık yağı omega3"],
+ [/moller.*kapsul/,"balık yağı omega3"],
  [/hyper immun|imunol/,"çocuk bağışıklık"],
  [/argivit/,"çocuk gelişim odaklanma"],
  [/microfer/,"demir damla bebek"],
@@ -664,6 +681,7 @@ const KW = [
  [/curaprox|oral b junior/,"çocuk diş fırçası"],
  [/kids florursuz/,"çocuk diş macunu"],
  [/corega super/,"protez yapıştırıcı takma diş yaşlı"],
+ [/corega tat/,"protez yapıştırıcı takma diş tatsız yaşlı"],
  [/corega 3/,"protez temizleme takma diş"],
  [/intim/,"genital hijyen kadın"],
  [/phytorelief/,"boğaz pastil öksürük ses"],
