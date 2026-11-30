@@ -293,7 +293,7 @@ fieldset{border:0;margin:0;padding:0}
       <details class="info">
         <summary><span class="it">Nasıl sipariş verilir?</span><span class="is">3 kısa adım</span></summary>
         <ol class="steps" aria-label="Nasıl sipariş verilir">
-      <li><span class="num">1</span><span>Ürünü bulun, <b>Listeye ekle</b>'ye basın. Birden fazla boyutu olan ürünlerde önce boyutu seçin.</span></li>
+      <li><span class="num">1</span><span>Ürünü bulun, <b>Listeye ekle</b>'ye basın. Birden fazla seçeneği olan ürünlerde önce seçiminizi yapın.</span></li>
       <li><span class="num">2</span><span>Alttaki yeşil <b>Listemi gönder</b> düğmesine basın.</span></li>
       <li><span class="num">3</span><span>WhatsApp'ta <b>gönder</b>'e basın. Fiyat ve teslimat saati size bildirilir.</span></li>
         </ol>
@@ -474,6 +474,9 @@ const DATA = [
   ["Oral-B Essential Floss Naneli Diş İpi (50 m)","k",359,0,"oral-b-essential-floss-naneli-mumlu-dis-ipi-50-m"],
   ["TePe Arayüz Fırçası 0,8 mm (Size 5) (8'li)","k",590,0,"tepe-interdental-brush-original-arayuz-fircasi-yesil-0-8-mm-size-5-8-li"],
   ["Oral-B Pro-Expert Arayüz Fırçası Başlangıç Kiti (1 set)","k",1279,0,"oral-b-pro-expert-clinic-line-interdental-arayuz-fircasi-starter-kit"],
+  ["Okey Prezervatif","k",285,0,"prezervatif-okey-klasik-10",[["Klasik 10'lu",285,"prezervatif-okey-klasik-10"],["Klasik 20'li",470,"prezervatif-okey-klasik-20"],["Hisset 10'lu",415,"prezervatif-okey-hisset-10"],["Ultra Hisset 10'lu",510,"prezervatif-okey-ultra-hisset-10"],["Çifte Haz 10'lu",415,"prezervatif-okey-cifte-haz-10"]]],
+  ["Durex Prezervatif","k",260,0,"prezervatif-durex-klasik-10",[["Klasik 10'lu",260,"prezervatif-durex-klasik-10"],["Nude 8'li",550,"prezervatif-durex-nude-8"],["Yok Ötesi XL 10'lu",515,"prezervatif-durex-yok-otesi-xl-10"]]],
+  ["Jellia Klasik Prezervatif (12 adet)","k",125,0],
   ["Roll Bant Topuk Bandı (4 adet)","k",320,0,"roll-bant-topuk-bandi-4-adet"],
   ["Tuba Salisilik Asitli Nasır Bandı (6 adet)","k",290,0,"tuba-salisilik-asitli-nasir-bandi-6-adet"],
   ["B-Good Dijital Ateş Ölçer (1 adet)","k",229,0,"b-good-digital-ates-olcer"],
@@ -585,6 +588,9 @@ const DESC = {
 "Corega Süper Naneli Protez Yapıştırıcı Krem (40 g)": "Takma dişleri gün boyu yerinde tutmaya yardımcı, naneli protez yapıştırıcı krem.",
 "Möller's Omega-3 Kapsül": "Balık yağı içeren Omega-3 yumuşak kapsül. 11 yaş ve üzeri içindir. Kullanmadan önce kutudaki içindekiler listesini kontrol edin.",
 "Corega Tat İçermez Protez Yapıştırıcı Krem (40 g)": "Takma dişleri yerinde tutmaya yardımcı, tat içermeyen protez yapıştırıcı krem.",
+"Okey Prezervatif": "Klasik, Hisset (ince), Ultra Hisset (çok ince) ve Çifte Haz (tırtıklı) çeşitleri olan prezervatif. Lateks alerjiniz varsa kullanmadan önce kutudaki malzeme bilgisini kontrol edin.",
+"Durex Prezervatif": "Klasik (standart fit), Nude ve Yok Ötesi XL (geniş fit) çeşitleri olan prezervatif. Lateks alerjiniz varsa kullanmadan önce kutudaki malzeme bilgisini kontrol edin.",
+"Jellia Klasik Prezervatif (12 adet)": "12 adetlik klasik prezervatif. Lateks alerjiniz varsa kullanmadan önce kutudaki malzeme bilgisini kontrol edin.",
 "Corega 3 Dakikada Temizleyici (30 tablet)": "Takma dişleri 3 dakikada temizleyen efervesan tablet. Günde bir kullanımla 30 günlük ambalaj.",
 "Sebamed İntim Jel (200 ml)": "Genital bölgenin günlük temizliği için uygun pH'lı jel.",
 "Phytorelief CC Pastil (12 adet)": "Boğaz ve ses için bitkisel içerikli pastil.",
@@ -676,6 +682,7 @@ const KW = [
  [/kids florursuz/,"çocuk diş macunu"],
  [/corega super/,"protez yapıştırıcı takma diş yaşlı"],
  [/corega tat/,"protez yapıştırıcı takma diş tatsız yaşlı"],
+ [/prezervatif/,"kondom"],
  [/corega 3/,"protez temizleme takma diş"],
  [/intim/,"genital hijyen kadın"],
  [/phytorelief/,"boğaz pastil öksürük ses"],
@@ -778,7 +785,7 @@ function card(i){
 
 /* Products with sizes: the list shows the smallest size's photo; the size is chosen on the product page */
 /* Tablets/capsules/sachets are a "miktar" choice, ml/g a "boyut" choice */
-const optWord = i => i.vars.some(v => /kapsül|tablet|saşe|adet/i.test(v.label)) ? "miktar" : "boyut";
+const optWord = i => i.vars.some(v => !/^\d/.test(v.label)) ? "çeşit" : i.vars.some(v => /kapsül|tablet|saşe|adet/i.test(v.label)) ? "miktar" : "boyut";
 const cap = w => w[0].toLocaleUpperCase("tr") + w.slice(1);
 function sizeList(vars){
   const labels = vars.map(v => v.label), m = labels.map(l => l.match(/^(\d+(?:[.,]\d+)?)\s+(.+)$/));
