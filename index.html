@@ -75,12 +75,8 @@ header{padding:1.3em 0 .4em}
 .info summary:focus-visible,.shoplink:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:.8em}
 .it{color:var(--accent)}
 .is{color:var(--muted);font-weight:500;font-size:.88em}
-.ib{padding:0 .9em .9em}
-.ib p{margin:0 0 .35em}
-.ib .ih{margin:.6em 0 .2em;font-weight:700;color:var(--accent)}
-.ib .ih:first-child{margin-top:0}
-.ib a{color:var(--accent);font-weight:600}
 .info .steps{margin:0;padding:0 .9em .9em}
+.paynote{margin:0;align-self:center;color:var(--muted);font-weight:500}
 .steps{list-style:none;margin:1em 0 0;padding:0;display:grid;gap:.5em}
 .steps li{display:flex;gap:.75em;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:.8em;padding:.7em .85em}
 .num{flex:0 0 1.8em;height:1.8em;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:.95em}
@@ -231,6 +227,7 @@ fieldset{border:0;margin:0;padding:0}
   .info[open]{flex-basis:100%}
   .info summary{min-height:2.4em;padding:.3em .6em;gap:.2em .45em;font-size:.86em}
   .info:not([open]) .is{display:none}
+  .paynote{flex:1 0 100%;font-size:.86em;line-height:1.3}
   .find{margin-top:1em}
   .find h2{font-size:1.1em;margin-bottom:.35em}
   .cats{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.7em}
@@ -298,10 +295,7 @@ fieldset{border:0;margin:0;padding:0}
       <li><span class="num">3</span><span>WhatsApp'ta <b>gönder</b>'e basın. Fiyat ve teslimat saati size bildirilir.</span></li>
         </ol>
       </details>
-      <details class="info">
-        <summary><span class="it">Ödeme &amp; Teslimat</span><span class="is">900 TL ve üzeri teslimat ücretsiz</span></summary>
-        <div class="ib"><p class="ih">Ödeme</p><p>Ödeme, sipariş onayından sonra nakit, kredi kartı veya havale ile yapılır.</p><p>Kredi kartıyla hemen ödemek isterseniz ürünleri <a href="https://farmelatr.com" target="_blank" rel="noopener">farmelatr.com</a> üzerinden satın alabilirsiniz.</p><p>farmelatr.com üzerinden verilen siparişlerde alt limit 700 TL'dir.</p><p class="ih">Teslimat</p><p>Nişantaşı, Bomonti ve Kurtuluş bölgelerine teslimat yapılır.</p><p>900 TL ve üzeri siparişlerde teslimat ücretsizdir.</p><p>900 TL altı siparişlerde teslimat ücreti 150 TL'dir.</p><p>Siparişinizi eczaneden de teslim alabilirsiniz.</p></div>
-      </details>
+      <p class="paynote">Ödeme ve teslimat seçenekleri için personelimizden bilgi alınız.</p>
     </div>
   </header>
 
